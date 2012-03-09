@@ -11,7 +11,7 @@ The following command is used to load version **#stable** of the **Seaside30** p
 Metacello new
   project: 'Seaside30';
   version: #'stable';
-  repository: 'http://www.squeaksource.com/MetacelloRepository/';
+  repository: 'http://www.squeaksource.com/Seaside30/';
   load.
 ```
 
