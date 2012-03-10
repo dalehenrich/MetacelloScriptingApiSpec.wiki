@@ -1,4 +1,3 @@
-## Introduction
 The **Metacello Scripting API** is project-oriented. Every command starts by specifying the project details like: *name*, 
 *version*, 
 and *repository url*. The *name* is the name of the project sans *ConfigurationOf*. The *version* 
