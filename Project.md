@@ -29,6 +29,8 @@ One may **register** a project with the Metacello Scripting API, specifying a **
 The Metacello Scripting API has an *affinity* for project versions that are **tracked or registered**. 
 
 When a **load** is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects instead of the ones specified by the configurations.
+
+If one wants to override the project pinning, then one should use the **upgrade** command.
 ##Example
 For example, here's a spec for version **1.0** of the **Sample** project (Note that the baseline and version specs are collapsed into a single spec):
 ```
@@ -74,5 +76,10 @@ then version **1.0** of the **External** project would **not** loaded by the fol
         load.
 ```
 because the **External** project is **pinned** at version **0.9**.
-
-
+To explicitly load version **1.0** of the **External** project once it has been **pinned** use the **upgrade** command as follows:
+```
+    Metacello new
+        project: 'External';
+        version: '1.0';
+        upgrade.
+```
