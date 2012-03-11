@@ -1,4 +1,4 @@
-###Hierarcy
+###Class Hierarcy
 
 ```
 MetacelloSpec
