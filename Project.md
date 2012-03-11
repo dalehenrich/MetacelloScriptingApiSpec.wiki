@@ -19,7 +19,7 @@ with minor differences:
 ```
 The Metacello Scripting API constructs the name of the configuration class by tacking a 'ConfigurationOf' on the front of the **projectName**.
 
-##Tracking Loaded Projects
+##Tracked Projects
 The Metacello Scripting API keeps track of the projects that are loaded into your image. The map is keyed by **project name** and the value is an instance of MetacelloProject using the **name**, **version**, and **repository** fields.
 
 ##Registered Projects
