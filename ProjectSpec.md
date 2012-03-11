@@ -1,4 +1,0 @@
-
-####Name
-####Version
-####Repository
