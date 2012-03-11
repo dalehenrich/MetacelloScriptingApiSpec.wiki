@@ -28,7 +28,51 @@ One may **register** a project with the Metacello Scripting API, specifying a **
 ##Pinned Projects
 The Metacello Scripting API has an *affinity* for project versions that are **tracked or registered**. 
 
-When a **load** is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects rather than the ones specified by the configurations.
- 
+When a **load** is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects instead of the ones specified by the configurations.
+##Example
+For example, here's a spec for version **1.0** of the **Sample** project (Note that the baseline and version specs are collapsed into a single spec):
+```
+version100: spec
+  <version: '1.0'>
+  spec
+      for: #'common'
+      do: [ 
+          spec
+              project: 'External'
+              with: [ 
+                  spec 
+                      className: 'ConfigurationOfExternal';
+                      versionString: '1.0';
+                      repository: 'http://example.com:External' ].
+          spec
+              package: 'Sample-Core' with: [ 
+                  spec 
+                      file: 'Sample-Core-dkh.1';
+                      requires: 'External' ] ].
+```
+
+If you execute the following expression in a fresh image:
+```
+    Metacello new
+        project: 'Sample';
+        version: '1.0';
+        load.
+```
+you expect that version **1.0** of the **External** project to be loaded. However, if one had **registered** version **0.9** of the **External** project prior to loading the **Sample** project:
+```
+    Metacello new
+        project: 'External';
+        version: '0.9';
+        repository: 'http://example.com:External';
+        register.
+```
+then version **1.0** of the **External** project would **not** loaded by the following:
+```
+    Metacello new
+        project: 'Sample';
+        version: '1.0';
+        load.
+```
+because the **External** project is **pinned** at version **0.9**.
 
 
