@@ -1,4 +1,4 @@
-The Metacello Scripting API is all about manipulating project specs. The project spec in the Metacello Scripting API is very similar to the project spec that you use when defining external references in your proejct baseline:
+The Metacello Scripting API is all about manipulating projects. The project in the Metacello Scripting API is very similar to the project spec that you use when defining external references in a baseline version:
 ```
     spec
         project: 'Gofer'
