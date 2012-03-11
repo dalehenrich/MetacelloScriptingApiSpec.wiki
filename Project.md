@@ -26,4 +26,9 @@ The Metacello Scripting API keeps track of the projects that are loaded into you
 One may **register** a project with the Metacello Scripting API, specifying a **name**, **version**, and **repository**.
 
 ##Pinning Projects
-Whenever a project is to be *loaded* either explicitly via a direct project *load* or via a project reference from within a configuration being *loaded/fetched/recorded*, the project is looked up in the **tracked** and **registered** projects lists. If the project is found, then the **version** and **repository** information from the **tracked and registered** project is used to inform the loader. 
+The Metacello Scripting API has an *affinity* for project versions that are **tracked or registered**. 
+
+When a **load** is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects rather than the ones specified by the configurations.
+ 
+
+
