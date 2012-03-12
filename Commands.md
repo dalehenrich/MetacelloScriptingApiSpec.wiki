@@ -17,4 +17,4 @@ The load commands returns a [MetacelloDirective](Metacellodirective).
 ##Record
 ##Register
 ##Updates
-##Upgrade
+##<a name="upgrade"></a>Upgrade
