@@ -2,9 +2,9 @@
 **A Project** is a collection of [Monticello packages](Monticellopackage) and [required projects](#requiredprojects). **A Project** has a name and is managed with a [Metacello configuration](#configuration).
 
 ##<a name="configuration"></a>Metacello Configuration
-A **Metacello Configuration** is a [Monticello package](Monticellopackage) that is named by using a the convention of prefixing the name of the project with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class with the same name.
+A **Metacello Configuration** is a [Monticello package](Monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
-The methods in the **ConfigurationOf** class are used to define a collection of [project versions](#projectversion).
+The methods in the **ConfigurationOf** class define a collection of [project versions](#projectversion). When executed the methods produce an instance of the class [MetacelloProject](Metacelloproject).
 
 ##<a name="projectversion"></a>Project Version
 A **Project Version** is a declarative definition of the exact versions of [Monticello packages](Monticellopackage) and versions of [required projects](#requiredprojects) that make up a particular **Project Version**.
