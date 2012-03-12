@@ -1,8 +1,8 @@
-##Commit
-##Dirty
-##Fetch
-##Find
-##Get
+##<a name="commit"></a>Commit
+##<a name="dirty"></a>Dirty
+##<a name="fetch"></a>Fetch
+##<a name="find"></a>Find
+##<a name="get"></a>Get
 ##<a name="load"></a>Load
 
 ###Returns
@@ -14,7 +14,7 @@ The load commands returns a [MetacelloDirective](Metacellodirective).
     repository: 'github://dalehenrich/sample:master/core';
     load.
 ```
-##Record
-##Register
-##Updates
+##<a name="record"></a>Record
+##<a name="regsiter"></a>Register
+##<a name="updates"></a>Updates
 ##<a name="upgrade"></a>Upgrade
