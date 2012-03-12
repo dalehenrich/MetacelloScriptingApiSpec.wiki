@@ -18,7 +18,7 @@ The **commit** command returns a list of modified [package specs](Metacellopacka
 ```
 ##<a name="fetch"></a>Fetch
 ###Returns
-The **fetch** command returns a [MetacelloDirective](Metacellodirective).
+The **fetch** command returns a [load directive](Metacellodirective).
 ###Example
 ```
   Metacello new
@@ -47,7 +47,7 @@ The **get** command returns a [project](Metacelloproject).
 ```
 ##<a name="load"></a>Load
 ###Returns
-The **load** command returns a [MetacelloDirective](Metacellodirective).
+The **load** command returns a [load directive](Metacellodirective).
 ###Example
 ```
   Metacello new
@@ -57,7 +57,7 @@ The **load** command returns a [MetacelloDirective](Metacellodirective).
 ```
 ##<a name="record"></a>Record
 ###Returns
-The **record** command returns a [MetacelloDirective](Metacellodirective).
+The **record** command returns a [load directive](Metacellodirective).
 ###Example
 ```
   Metacello new
@@ -76,4 +76,22 @@ The **register** command returns a [project spec](Metacelloprojectspec).
     register.
 ```
 ##<a name="updates"></a>Updates
+###Returns
+The **updates** command returns a list of [project spec](Metacelloprojectspec).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    updates.
+```
 ##<a name="upgrade"></a>Upgrade
+###Returns
+The **upgrade** command returns a [load directive](Metacellodirective).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    version: 'master';
+    repository: 'github://dalehenrich/sample/core';
+    upgrade.
+```
