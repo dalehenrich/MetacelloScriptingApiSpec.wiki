@@ -4,12 +4,18 @@
 ##<a name="configuration"></a>Metacello Configuration
 A **Metacello Configuration** is a [Monticello package](Monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
-The methods in the **ConfigurationOf** class define a collection of [project versions](#projectversion). When executed the methods produce an instance of the class [MetacelloProject](Metacelloproject).
+The methods in the **ConfigurationOf** class define a collection of [Metacello versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
 
-##<a name="projectversion"></a>Project Version
-A **Project Version** is a declaration of the [Monticello package](Monticellopackage) versions and [required project](#requiredprojects) versions that comprise the **Project Version**.
+##<a name="metacelloproject"></a>MetacelloProject
+A **MetacelloProject** is produced by sending the **#project** message to a [configuration class](#configuration), as follows:
+```
+ConfigurationOfSample project.
+```
+A **MetacelloProject** instance 
+##<a name="metacelloversion"></a>Metacello Version
+A **Metacello Version** is a declaration of the [Monticello package](Monticellopackage) versions and [required project](#requiredprojects) versions that comprise the **Metacello Version**.
 
-A **Project Version** is made up of two components: a [baseline version](#baselineversion) and a [literal version](#literalversion).
+A **Metacello Version** is made up of two components: a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
 ##<a name="baselineversion"></a>Baseline Version
 A **Baseline Version** defines project structure:
@@ -65,4 +71,6 @@ spec
 ##<a name="projectrepository"></a>Project Repository
 
 ##<a name="packagegroups"></a>Package Groups
+
+##<a name="projectversion"></a>Project Version
 
