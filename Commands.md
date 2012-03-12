@@ -6,7 +6,7 @@
 ##Load
 
 ###Returns
-The load commands returns a MetacelloDirective.
+The load commands returns a [MetacelloDirective](Metacellodirective).
 ###Example
 ```
   Metacello new
