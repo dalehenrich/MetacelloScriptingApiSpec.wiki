@@ -1,12 +1,53 @@
 ##<a name="commit"></a>Commit
-##<a name="dirty"></a>Dirty
-##<a name="fetch"></a>Fetch
-##<a name="find"></a>Find
-##<a name="get"></a>Get
-##<a name="load"></a>Load
-
 ###Returns
-The load commands returns a [MetacelloDirective](Metacellodirective).
+The **commit** command returns a list of [package specs](Metacellopackagespec).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    commit: 'commit comment'.
+```
+##<a name="dirty"></a>Dirty
+###Returns
+The **commit** command returns a list of modified [package specs](Metacellopackagespec).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    dirty.
+```
+##<a name="fetch"></a>Fetch
+###Returns
+The **fetch** command returns a [MetacelloDirective](Metacellodirective).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    fetch.
+```
+##<a name="find"></a>Find
+###Returns
+The **find** command returns a [project spec](Metacelloprojectspec).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    find.
+```
+##<a name="get"></a>Get
+###Returns
+The **get** command returns a [project](Metacelloproject).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    version: '1.0';
+    repository: 'http://example.com/sample';
+    get.
+```
+##<a name="load"></a>Load
+###Returns
+The **load** command returns a [MetacelloDirective](Metacellodirective).
 ###Example
 ```
   Metacello new
@@ -15,6 +56,24 @@ The load commands returns a [MetacelloDirective](Metacellodirective).
     load.
 ```
 ##<a name="record"></a>Record
+###Returns
+The **record** command returns a [MetacelloDirective](Metacellodirective).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    repository: 'github://dalehenrich/sample:master/core';
+    record.
+```
 ##<a name="regsiter"></a>Register
+###Returns
+The **register** command returns a [project spec](Metacelloprojectspec).
+###Example
+```
+  Metacello new
+    project: 'Sample';
+    repository: 'github://dalehenrich/sample:master/core';
+    register.
+```
 ##<a name="updates"></a>Updates
 ##<a name="upgrade"></a>Upgrade
