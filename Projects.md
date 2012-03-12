@@ -4,7 +4,7 @@
 ##<a name="configuration"></a>Metacello Configuration
 A **Metacello Configuration** is a [Monticello package](Monticellopackage) that is named by using a the convention of prefixing the name of the project with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class with the same name.
 
-The methods in the **ConfigurationOf** class are used to define a collection of [project versions](#project version).
+The methods in the **ConfigurationOf** class are used to define a collection of [project versions](#projectversion).
 
 ##<a name="projectversion"></a>Project Version
 A **Project Version** is a declarative definition of the exact versions of [Monticello packages](Monticellopackage) and versions of [required projects](#requiredprojects) that make up a particular **Project Version**.
