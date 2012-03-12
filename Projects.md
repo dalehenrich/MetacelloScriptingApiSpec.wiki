@@ -7,9 +7,9 @@ A **Metacello Configuration** is a [Monticello package](Monticellopackage) whose
 The methods in the **ConfigurationOf** class define a collection of [project versions](#projectversion). When executed the methods produce an instance of the class [MetacelloProject](Metacelloproject).
 
 ##<a name="projectversion"></a>Project Version
-A **Project Version** is a declarative definition of the exact versions of [Monticello packages](Monticellopackage) and versions of [required projects](#requiredprojects) that make up a particular **Project Version**.
+A **Project Version** is a declaration of the [Monticello package](Monticellopackage) versions and [required project](#requiredprojects) versions that comprise the **Project Version**.
 
-Typically, a project version is made up of two components: a [baseline version](#baselineversion) and a [literal version](#literalversion).
+A **Project Version** is made up of two components: a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
 ##<a name="baselineversion"></a>Baseline Version
 A **Baseline Version** defines project structure:
@@ -18,7 +18,41 @@ A **Baseline Version** defines project structure:
  * package and [required project](#requiredprojects) dependencies
  * [package groups](packagegroups)
 
+Here is a sample specification for a **Baseline Version**:
+```
+<version: '1.0-baseline'>
+spec
+      for: #'common'
+      do: [ 
+          spec blessing: #baseline.
+          spec
+              project: 'External'
+              with: [ 
+                  spec 
+                      version: '1.0-baseline';
+                      repository: 'http://example.com/external' ].
+          spec
+              package: 'Sample-Core' with: [ spec requires: 'External']; 
+              package: 'Sample-Tests' with: [ spec requires: 'Sample-Core' ].
+          spec
+              group: 'default' with: #('Sample-Core') ].
+```
 ##<a name="literalversion"></a>Literal Version
+A **Literal Version** defines the explicit version for each [Monticello package](Monticellopackage) and [required project](#requiredprojects).
+
+Here is a sample specification for a **Literal Version**:
+```
+<version: '1.0' imports: #('1.0-baseline')>
+spec
+      for: #'common'
+      do: [ 
+          spec blessing: #release.
+          spec project: 'External' with: '1.0'.
+          spec
+              package: 'Sample-Core' with: 'Sample-Core-dkh.398'; 
+              package: 'Sample-Tests' with: 'Sample-Tests-dkh.15' ].
+
+```
 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [project configuration](Configuration) to record your knowledge of the relationships between the  [Monticello packages](Monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others may load and use your project effectively.
