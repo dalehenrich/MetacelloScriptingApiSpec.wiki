@@ -13,6 +13,7 @@ Typically, a project version is made up of two components: a [baseline version](
 
 ##<a name="baselineversion"></a>Baseline Version
 A **Baseline Version** defines project structure:
+
  * [project repository](#projectrepository)
  * package and [required project](#requiredprojects) dependencies
  * [package groups](packagegroups)
