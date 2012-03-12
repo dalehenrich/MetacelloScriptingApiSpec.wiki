@@ -84,4 +84,6 @@ To explicitly load version **1.0** of the **External** project once it has been 
         upgrade.
 ```
 ##Rationale
-???
+When using directory based repositories where all of the files in the repository are at the same **version** it is necessary for the developer to be able to exert explicit control over which versions of each project is being used ... yes to the point where the **required version** for another project is not loaded.
+
+Notifications are signaled during the load process when pinned projects are encountered so developers are able to programmatically control the pinning behavior. 
