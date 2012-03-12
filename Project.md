@@ -28,9 +28,9 @@ One may **register** a project with the Metacello Scripting API, specifying a **
 ##Pinned Projects
 The Metacello Scripting API has an *affinity* for project versions that are **tracked or registered**. 
 
-When a [**load**](Commands#load) is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects instead of the ones specified by the configurations.
+When a [**load**](Commands#wiki-load) is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects instead of the ones specified by the configurations.
 
-If one wants to override the project pinning, then one should use the **upgrade** command.
+If one wants to override the project pinning, then one should use the [**upgrade**](Commands#wiki-upgrade) command.
 ##Example
 For example, here's a spec for version **1.0** of the **Sample** project (Note that the baseline and version specs are collapsed into a single spec):
 ```
@@ -60,7 +60,8 @@ If you execute the following expression in a fresh image:
         version: '1.0';
         load.
 ```
-you expect that version **1.0** of the **External** project to be loaded. However, if one had **registered** version **0.9** of the **External** project prior to loading the **Sample** project:
+you expect that version **1.0** of the **External** project to be loaded. However, if one had **registered** 
+version **0.9** of the **External** project prior to loading the **Sample** project:
 ```
     Metacello new
         project: 'External';
@@ -76,7 +77,7 @@ then version **1.0** of the **External** project would **not** loaded by the fol
         load.
 ```
 because the **External** project is **pinned** at version **0.9**.
-To explicitly load version **1.0** of the **External** project once it has been **pinned** use the **upgrade** command as follows:
+To explicitly load version **1.0** of the **External** project once it has been **pinned** use the [**upgrade**](Commands#wiki-upgrade) command as follows:
 ```
     Metacello new
         project: 'External';
