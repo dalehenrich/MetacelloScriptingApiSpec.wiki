@@ -28,7 +28,7 @@ One may **register** a project with the Metacello Scripting API, specifying a **
 ##Pinned Projects
 The Metacello Scripting API has an *affinity* for project versions that are **tracked or registered**. 
 
-When a [**load**](Commands) is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects instead of the ones specified by the configurations.
+When a [**load**](Commands#load) is initiated through the Metacello Scripting API, Metacello will use the **version** and **repository** for the **tracked or registered** projects instead of the ones specified by the configurations.
 
 If one wants to override the project pinning, then one should use the **upgrade** command.
 ##Example
