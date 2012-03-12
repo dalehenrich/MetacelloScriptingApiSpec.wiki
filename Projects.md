@@ -6,13 +6,16 @@ A **Metacello Configuration** is a [Monticello package](Monticellopackage) whose
 
 The methods in the **ConfigurationOf** class define a collection of [Metacello versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
 
-##<a name="metacelloproject"></a>MetacelloProject
-A **MetacelloProject** is produced by sending the **#project** message to a [configuration class](#configuration), as follows:
+##<a name="metacelloproject"></a>Metacello Project
+A **Metacello Project** is produced by sending the **#project** message to a [configuration class](#configuration), as follows:
 ```
 ConfigurationOfSample project.
 ```
-A **MetacelloProject** instance 
 ##<a name="metacelloversion"></a>Metacello Version
+A [**Metacello Version**](#metacelloversion) is produced by sending the **version:** message to a [Metacello Project](#metacelloproject) as follows:
+```
+ConfigurationOfSample project version: '1.0'.
+```
 A **Metacello Version** is a declaration of the [Monticello package](Monticellopackage) versions and [required project](#requiredprojects) versions that comprise the **Metacello Version**.
 
 A **Metacello Version** is made up of two components: a [baseline version](#baselineversion) and a [literal version](#literalversion).
