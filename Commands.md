@@ -3,7 +3,7 @@
 ##Fetch
 ##Find
 ##Get
-##Load
+<h2><a name="load"></a>Load<h2>
 
 ###Returns
 The load commands returns a [MetacelloDirective](Metacellodirective).
