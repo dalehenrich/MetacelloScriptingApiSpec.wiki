@@ -1,7 +1,7 @@
 Projects is a loaded term, so I'll try to shed some light on the term.
 
 ##<a name="aproject"></a>A Project
-**A Project** 
+**A Project** is a collection of [Monticello packages](Monticellopackage) and [required projects](#requiredprojects). 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. 
 
