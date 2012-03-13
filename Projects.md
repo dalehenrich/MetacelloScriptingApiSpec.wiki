@@ -20,6 +20,12 @@ A **Metacello Version** is a declaration of the [Monticello package](#monticello
 
 A **Metacello Version** is defined by two components in a [**Metacello Configuration**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
+A **Metacello Version** may be:
+
+  * loaded with the [**load command**](Commands#load)
+  * fetched with the [**fetch command**](Commands#fetch)
+  * recorded with the [**record command**](Commands#record)
+
 ##<a name="baselineversion"></a>Baseline Version
 A **Baseline Version** defines project structure:
 
@@ -76,6 +82,32 @@ A **Monticello Snapshot** may be saved to disk as:
 
  * a [**mcz file**](#mczfile) in a [**Monticello mcz repository**](#mczrepository) 
  * a [**package directory**](#packagedirectory) in a [**FileTree repository**](#filetreerepository).
+
+##<a name="mczfile"></a>Mcz File
+An **Mcz File** contains a serialization of the Smalltalk objects that make up the [**Monticello Snapshot**](#monticellosnapshot). The serialized data stream is stored as a member in a zip file.
+
+An **Mcz File** represents a particular version of a [**Monticello Snapshot**](#monticellosnapshot).
+
+##<a name="mczrepository"></a>Mcz Repository
+An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfile). [Versions](#mczfile) for multiple [**Monticello packages**](#monticellopackage) may be stored in a single repository:
+```
+ConfigurationOfFileTree-dkh.14.mcz
+ConfigurationOfFileTree-dkh.13.mcz
+ConfigurationOfFileTree-dkh.12.mcz
+MonticelloFileTree-Core-dkh.36.mcz
+MonticelloFileTree-Core-dkh.35.mcz
+MonticelloFileTree-Core-dkh.34.mcz
+MonticelloFileTree-Core-dkh.25.mcz
+MonticelloFileTree-Core-dkh.21.mcz
+MonticelloFileTree-Core-dkh.20.mcz
+MonticelloFileTree-GemStone-Extensions-revelations.11.mcz
+MonticelloFileTree-Core-dkh.35.mcz
+MonticelloFileTree-Core-dkh.34.mcz
+```
+
+##<a name="packagedirectory"></a>Package Directory
+
+##<a name="filetreerepository"></a>FileTree Repository
 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [project configuration](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others may load and use your project effectively.
