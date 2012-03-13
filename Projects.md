@@ -154,6 +154,7 @@ A **FileTree Repository** is a repository for a collection of [**package directo
 +-FileTree
   +-repository/
   | +-metacello.json
+  | +-ConfigurationOfFileTree.st
   | +-MonticelloFileTree-Core.pkg\
   | +-MonticelloFileTree-GemStone-Extensions.pkg\
   | +-VersionOfFileTree.st
