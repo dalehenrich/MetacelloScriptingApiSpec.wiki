@@ -88,7 +88,7 @@ An **Mcz File** contains a serialization of the Smalltalk objects that make up t
 
 An **Mcz File** represents a particular version of a [**Monticello Snapshot**](#monticellosnapshot).
 
-The name of an **Mcz File** includes the **package name**, **version author**, and **version number**:
+The name of an **Mcz File** includes the **package name** (*ConfigurationOfFileTree*), **author** (*dkh*), and **version number** (*14*):
 ```
 ConfigurationOfFileTree-dkh.14.mcz
 ```
