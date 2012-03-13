@@ -73,6 +73,7 @@ A **Monticello Package** has a name and a specification for the [snapshot](#mont
 
 ##<a name="monticellosnapshot"></a>Monticello Snapshot
 A **Monticello Snapshot** may be saved to disk as:
+
  * a [**mcz file**](#mczfile) in a [**Monticello mcz repository**](#mczrepository) 
  * a [**package directory**](#packagedirectory) in a [**FileTree repository**](#filetreerepository).
 
