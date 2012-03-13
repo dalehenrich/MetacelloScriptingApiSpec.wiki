@@ -88,6 +88,10 @@ An **Mcz File** contains a serialization of the Smalltalk objects that make up t
 
 An **Mcz File** represents a particular version of a [**Monticello Snapshot**](#monticellosnapshot).
 
+The name of an **Mcz File** includes the **package name**, **version author**, and **version number**:
+```
+ConfigurationOfFileTree-dkh.14.mcz
+```
 ##<a name="mczrepository"></a>Mcz Repository
 An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfile). [Versions](#mczfile) for multiple [**Monticello packages**](#monticellopackage) may be stored in a single repository:
 ```
