@@ -143,10 +143,9 @@ A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) 
   +-package
   +-version
 ```
-The **Package Directory** preserves all of the information stored in an [**mcz file**](#mczfile). 
+The **Package Directory** records all of the same information as an [**mcz file**](#mczfile). 
 
-Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional Source Code Management systems like Svn, Git, and Mercurial for managing Smalltalk source code.
-
+Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional [Source Code Management](http://en.wikipedia.org/wiki/Source_code_management) systems like [Apache Subversion](http://subversion.apache.org/), [Git](http://git-scm.com/), and [Mercurial](http://mercurial.selenic.com/) for managing Smalltalk source code.
 
 ##<a name="filetreerepository"></a>FileTree Repository
 
