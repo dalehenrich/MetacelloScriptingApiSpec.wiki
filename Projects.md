@@ -22,10 +22,19 @@ A **Metacello Version** is defined by two components in a [**Metacello Configura
 
 A **Metacello Version** may be:
 
-  * loaded with the [**load command**](Commands#load)
-  * fetched with the [**fetch command**](Commands#fetch)
-  * recorded with the [**record command**](Commands#record)
-
+  * loaded
+```
+(ConfigurationOfSample project version: '1.0') load.
+```
+  * fetched
+```
+(ConfigurationOfSample project version: '1.0') fetch.
+```
+  * recorded
+```
+(ConfigurationOfSample project version: '1.0') record.
+```
+Each of those commands returns a **load**.
 ##<a name="baselineversion"></a>Baseline Version
 A **Baseline Version** defines project structure:
 
@@ -126,4 +135,3 @@ MonticelloFileTree-Core-dkh.34.mcz
 ##<a name="packagegroups"></a>Package Groups
 
 ##<a name="projectversion"></a>Project Version
-
