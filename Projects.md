@@ -34,8 +34,10 @@ A **Metacello Version** may be:
 ```
 (ConfigurationOfSample project version: '1.0') record.
 ```
-Each of those commands returns a **load**.
+Each of these commands returns a [**load directive**](#loaddirective).
+
 ##<a name="baselineversion"></a>Baseline Version
+
 A **Baseline Version** defines project structure:
 
  * [project repository](#projectrepository)
@@ -62,6 +64,7 @@ spec
               group: 'default' with: #('Sample-Core') ].
 ```
 ##<a name="literalversion"></a>Literal Version
+
 A **Literal Version** defines the explicit version for each [Monticello package](#monticellopackage) and [required project](#requiredprojects).
 
 Here is a sample specification for a **Literal Version**:
@@ -80,13 +83,15 @@ spec
 ##<a name="monticellopackage"></a>Monticello Package
 A **Monticello Package** is a [snapshot](#monticellosnapshot) of Smalltalk class and method definitions.
 
-A **Monticello Package** has a name and a specification for the [snapshot](#monticellosnapshot). By default the name  of the package is used to derive the classes and methods contained in the [snapshot](#monticellosnapshot) using the following rules against all classes and methods in the image:
+A **Monticello Package** has a name and a specification for the [snapshot](#monticellosnapshot) contents. 
+By default, the following rules are applied against all classes and methods in an image:
 
   * include the class in the snapshot, if the category begins with the name of the **Monticello Package**
   * if a class is included in the snapshot, include all methods defined in the class except those belonging to a protocol whose name begins with '\*'
   * include a method in the snapshot if the method protocol begins with a '\*', followed by the name of the **Monticello Package** (ignoring case)
 
 ##<a name="monticellosnapshot"></a>Monticello Snapshot
+
 A **Monticello Snapshot** may be saved to disk as:
 
  * a [**mcz file**](#mczfile) in a [**Monticello mcz repository**](#mczrepository) 
@@ -119,6 +124,29 @@ MonticelloFileTree-Core-dkh.34.mcz
 ```
 
 ##<a name="packagedirectory"></a>Package Directory
+A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) contents to files and directories:
+```
++-Sample-Core.pkg\
+  +-snapshot\
+  | +-classes\
+  | | +-SampleCore.class\
+  | |   +-SampleCore.st
+  | |   +-instance\
+  | |     +-author.st
+  | +-extensions\
+  |   +-Object.class\
+  |     +-instance\
+  |       +-isSample.st
+  +-.filetree
+  +-categories.st
+  +-initializers.st
+  +-package
+  +-version
+```
+The **Package Directory** preserves all of the information stored in an [**mcz file**](#mczfile). 
+
+Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional Source Code Management systems like Svn, Git, and Mercurial for managing Smalltalk source code.
+
 
 ##<a name="filetreerepository"></a>FileTree Repository
 
@@ -135,3 +163,6 @@ MonticelloFileTree-Core-dkh.34.mcz
 ##<a name="packagegroups"></a>Package Groups
 
 ##<a name="projectversion"></a>Project Version
+
+
+##<a name="loaddirective"></a>Load Directive
