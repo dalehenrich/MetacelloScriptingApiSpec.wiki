@@ -109,18 +109,19 @@ ConfigurationOfFileTree-dkh.14.mcz
 ##<a name="mczrepository"></a>Mcz Repository
 An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfile). [Versions](#mczfile) for multiple [**Monticello packages**](#monticellopackage) may be stored in a single repository:
 ```
-ConfigurationOfFileTree-dkh.14.mcz
-ConfigurationOfFileTree-dkh.13.mcz
-ConfigurationOfFileTree-dkh.12.mcz
-MonticelloFileTree-Core-dkh.36.mcz
-MonticelloFileTree-Core-dkh.35.mcz
-MonticelloFileTree-Core-dkh.34.mcz
-MonticelloFileTree-Core-dkh.25.mcz
-MonticelloFileTree-Core-dkh.21.mcz
-MonticelloFileTree-Core-dkh.20.mcz
-MonticelloFileTree-GemStone-Extensions-revelations.11.mcz
-MonticelloFileTree-Core-dkh.35.mcz
-MonticelloFileTree-Core-dkh.34.mcz
++-repository
+  +-ConfigurationOfFileTree-dkh.14.mcz
+  +-ConfigurationOfFileTree-dkh.13.mcz
+  +-ConfigurationOfFileTree-dkh.12.mcz
+  +-MonticelloFileTree-Core-dkh.36.mcz
+  +-MonticelloFileTree-Core-dkh.35.mcz
+  +-MonticelloFileTree-Core-dkh.34.mcz
+  +-MonticelloFileTree-Core-dkh.25.mcz
+  +-MonticelloFileTree-Core-dkh.21.mcz
+  +-MonticelloFileTree-Core-dkh.20.mcz
+  +-MonticelloFileTree-GemStone-Extensions-revelations.11.mcz
+  +-MonticelloFileTree-Core-dkh.35.mcz
+  +-MonticelloFileTree-Core-dkh.34.mcz
 ```
 
 ##<a name="packagedirectory"></a>Package Directory
