@@ -1,7 +1,7 @@
 ##<a name="aproject"></a>A Project
 **A Project** is a collection of [Monticello packages](#monticellopackage) and [required projects](#requiredprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
 
-##<a name="configuration"></a>Metacello ConfigurationOf
+##<a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
 The methods in the **ConfigurationOf** class define a collection of [Metacello versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
@@ -170,7 +170,7 @@ On the other hand, the [baseline version](#baselineversion), which specifies the
 
 The [packages](#monticellopackage) and [required projects](#requiredprojects) are managed with a [Metacello VersionOf](#versionof).
 
-##<a name="versionof"></a>Metacello VersionOf
+##<a name="versionof"></a>VersionOf
 
 ##<a name="metacellojson"></a>Metacello JSON
 
