@@ -1,6 +1,9 @@
 ##<a name="aproject"></a>A Project
 **A Project** is a collection of [Monticello packages](#monticellopackage) and [required projects](#requiredprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
 
+##<a name="yourproject"></a>Your Project
+**Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
+
 ##<a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
@@ -174,8 +177,6 @@ The [packages](#monticellopackage) and [required projects](#requiredprojects) ar
 
 ##<a name="metacellojson"></a>Metacello JSON
 
-##<a name="yourproject"></a>Your Project
-**Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [project configuration](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others may load and use your project effectively.
 
 ##<a name="loadedprojects"></a>Loaded Projects
 **Loaded Projects** is the list of [projects](#aproject) that are currently loaded in your image. The list may or may not be directly related to what you are doing. Some projects provide development environment features, some projects are there for fun, some projects are there to support [**Your Project**](#yourproject). 
