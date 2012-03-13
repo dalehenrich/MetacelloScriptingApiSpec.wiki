@@ -1,8 +1,8 @@
 ##<a name="aproject"></a>A Project
-**A Project** is a collection of [Monticello packages](#monticellopackage) and [required projects](#requiredprojects). **A Project** has a name and is managed with a [Metacello configuration](#configuration).
+**A Project** is a collection of [Monticello packages](#monticellopackage) and [required projects](#requiredprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
 
-##<a name="configuration"></a>Metacello Configuration
-A **Metacello Configuration** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
+##<a name="configuration"></a>Metacello ConfigurationOf
+A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
 The methods in the **ConfigurationOf** class define a collection of [Metacello versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
 
@@ -18,7 +18,7 @@ ConfigurationOfSample project version: '1.0'.
 ```
 A **Metacello Version** is a declaration of the [Monticello package](#monticellopackage) versions and [required project](#requiredprojects) versions that comprise the **Metacello Version**.
 
-A **Metacello Version** is defined by two components in a [**Metacello Configuration**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
+A **Metacello Version** is defined by two components in a [**Metacello ConfigurationOf**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
 A **Metacello Version** may be:
 
@@ -124,7 +124,7 @@ MonticelloFileTree-Core-dkh.34.mcz
 ```
 
 ##<a name="packagedirectory"></a>Package Directory
-A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) contents to files and directories:
+A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) content to files and directories:
 ```
 +-Sample-Core.pkg\
   +-snapshot\
@@ -143,17 +143,39 @@ A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) 
   +-package
   +-version
 ```
-The **Package Directory** records all of the same information as an [**mcz file**](#mczfile). 
+The **Package Directory** records the same information as an [**mcz file**](#mczfile). Packages that are stored in a **Package Directory** can be copied to an [**mcz file**](#mczfile) (and back) with no loss of information.
 
-Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional [Source Code Management](http://en.wikipedia.org/wiki/Source_code_management) systems like [Apache Subversion](http://subversion.apache.org/), [Git](http://git-scm.com/), and [Mercurial](http://mercurial.selenic.com/) for managing Smalltalk source code.
+Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional [Source Code Management](http://en.wikipedia.org/wiki/Source_code_management)(SCM) systems like [Apache Subversion](http://subversion.apache.org/), [Git](http://git-scm.com/), and [Mercurial](http://mercurial.selenic.com/) for managing Smalltalk source code.
 
 ##<a name="filetreerepository"></a>FileTree Repository
+
+A **FileTree Repository** is a repository for a collection of [**package directories**](#packagedirectory):
+```
++-FileTree
+  +-repository/
+  | +-metacello.json
+  | +-MonticelloFileTree-Core.pkg\
+  | +-MonticelloFileTree-GemStone-Extensions.pkg\
+  | +-VersionOfFileTree.st
+```
+The **FileTree Repository** differs from the [**Monticello mcz repository**](#mczrepository) in that a  **FileTree Repository** only stores one version of each [Monticello package](#monticellopackage).
+
+This approach is consistent with the the way that a **version** in a traditional SCM includes all of the files and directories within a particular directory structure. 
+
+With a traditional SCM, all of the packages in the **FileTree Repository** are versioned together, so it becomes unnecessary for Metacello to specify a [literal version](#literalversion). Consequently, managing a full [configuration](#configuration) for projects stored in a **FileTree Repository** is overkill.
+
+On the other hand, the [baseline version](#baselineversion), which specifies the dependencies between [packages](#monticellopackage) and [required projects](#requiredprojects) is still necessary and important.
+
+##<a name="versionof"></a>Metacello VersionOf
+
 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [project configuration](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others may load and use your project effectively.
 
 ##<a name="loadedprojects"></a>Loaded Projects
 **Loaded Projects** is the list of [projects](#aproject) that are currently loaded in your image. The list may or may not be directly related to what you are doing. Some projects provide development environment features, some projects are there for fun, some projects are there to support [**Your Project**](#yourproject). 
+
+##<a name="registeredprojects"></a>Registered Projects
 
 ##<a name="requiredprojects"></a>Required Projects
 
