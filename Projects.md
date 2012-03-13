@@ -166,8 +166,11 @@ With a traditional SCM, all of the packages in the **FileTree Repository** are v
 
 On the other hand, the [baseline version](#baselineversion), which specifies the dependencies between [packages](#monticellopackage) and [required projects](#requiredprojects) is still necessary and important.
 
+The [packages](#monticellopackage) and [required projects](#requiredprojects) are managed with a [Metacello VersionOf](#versionof).
+
 ##<a name="versionof"></a>Metacello VersionOf
 
+##<a name="metacellojson"></a>Metacello JSON
 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [project configuration](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others may load and use your project effectively.
