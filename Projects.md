@@ -1,8 +1,10 @@
 ##<a name="aproject"></a>A Project
-**A Project** is a collection of [Monticello packages](#monticellopackage) and [required projects](#requiredprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
+**A Project** is a collection of [Monticello packages](#monticellopackage) and 
+[external projects](#externalprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
 
 ##<a name="yourproject"></a>Your Project
-**Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and [required projects](#requiredprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
+**Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
+[external projects](#externalprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
 
 ##<a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
@@ -19,7 +21,8 @@ A [**Metacello Version**](#metacelloversion) is produced by sending the **versio
 ```
 ConfigurationOfSample project version: '1.0'.
 ```
-A **Metacello Version** is a declaration of the [Monticello package](#monticellopackage) versions and [required project](#requiredprojects) versions that comprise the **Metacello Version**.
+A **Metacello Version** is a declaration of the [Monticello package](#monticellopackage) versions and 
+[external project](#externalprojects) versions that comprise the **Metacello Version**.
 
 A **Metacello Version** is defined by two components in a [**Metacello ConfigurationOf**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
@@ -44,7 +47,7 @@ Each of these commands returns a [**load directive**](#loaddirective).
 A **Baseline Version** defines project structure:
 
  * [project repository](#projectrepository)
- * [package](#monticellopackage) and [required project](#requiredprojects) dependencies
+ * [package](#monticellopackage) and [external project](#externalprojects) dependencies
  * [package groups](packagegroups)
 
 Here is a sample specification for a **Baseline Version**:
@@ -68,7 +71,8 @@ spec
 ```
 ##<a name="literalversion"></a>Literal Version
 
-A **Literal Version** defines the explicit version for each [Monticello package](#monticellopackage) and [required project](#requiredprojects).
+A **Literal Version** defines the explicit version for each [Monticello package](#monticellopackage) and 
+[external project](#externalprojects).
 
 Here is a sample specification for a **Literal Version**:
 ```
@@ -169,9 +173,11 @@ This approach is consistent with the the way that a **version** in a traditional
 
 With a traditional SCM, all of the packages in the **FileTree Repository** are versioned together, so it becomes unnecessary for Metacello to specify a [literal version](#literalversion). Consequently, managing a full [configuration](#configuration) for projects stored in a **FileTree Repository** is overkill.
 
-On the other hand, the [baseline version](#baselineversion), which specifies the dependencies between [packages](#monticellopackage) and [required projects](#requiredprojects) is still necessary and important.
+On the other hand, the [baseline version](#baselineversion), which specifies the dependencies between [packages](#monticellopackage) and 
+[external projects](#externalprojects) is still necessary and important.
 
-The [packages](#monticellopackage) and [required projects](#requiredprojects) are managed with a [Metacello VersionOf](#versionof).
+The [packages](#monticellopackage) and 
+[external projects](#externalprojects) are managed with a [Metacello VersionOf](#versionof).
 
 ##<a name="versionof"></a>VersionOf
 
@@ -183,7 +189,8 @@ The [packages](#monticellopackage) and [required projects](#requiredprojects) ar
 
 ##<a name="registeredprojects"></a>Registered Projects
 
-##<a name="requiredprojects"></a>Required Projects
+
+##<a name="externalprojects"></a>External Projects
 
 ##<a name="projectrepository"></a>Project Repository
 
