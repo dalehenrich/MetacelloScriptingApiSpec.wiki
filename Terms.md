@@ -28,15 +28,15 @@ A **Metacello Version** is defined by two components in a [**Metacello Configura
 
 A **Metacello Version** may be:
 
-  * loaded
+  * [loaded](Commands#wiki-load)
 ```
 (ConfigurationOfSample project version: '1.0') load.
 ```
-  * fetched
+  * [fetched](Commands#wiki-fetch)
 ```
 (ConfigurationOfSample project version: '1.0') fetch.
 ```
-  * recorded
+  * [recorded](Commands#wiki-record)
 ```
 (ConfigurationOfSample project version: '1.0') record.
 ```
@@ -88,7 +88,7 @@ spec
 
 ```
 ##<a name="monticellopackage"></a>Monticello Package
-A **Monticello Package** is a [snapshot](#monticellosnapshot) of Smalltalk class and method definitions.
+A **Monticello Package** is a [snapshot](#monticellosnapshot) of Smalltalk classes and method definitions.
 
 A **Monticello Package** has a name and a specification for the [snapshot](#monticellosnapshot) contents. 
 By default, the following rules are applied against all classes and methods in an image:
@@ -181,7 +181,69 @@ The [packages](#monticellopackage) and
 
 ##<a name="versionof"></a>VersionOf
 
+A **Metacello VersionOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'VersionOf'. The **VersionOf** package contains a single class of the same name.
+
+The methods in the **VersionOf** class define a single [baseline version](#baselineversion) for the project.
+When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
+
+Unlike the [**Metacello ConfigurationOf**](#configuration), the **VersionOf** class is not loaded as part of the package load process.
+
+The  **Metacello VersionOf** is used to produce the [**Metacell JSON**](#metacellojson) file.
+
 ##<a name="metacellojson"></a>Metacello JSON
+
+The following JSON specification:
+```
+{"baseline" : [ 
+      {"common" : 
+          [ 
+          {"githubs" : [ 
+              { "External" : { 
+                  "repositories" : [ "github://dalehenrich/external/core"]}}]},
+          {"packages" : [ 
+              { "Sample-Core" : { 
+                  "requires" : ["External"],
+                  "includes" : ["Sample-Platform"]}},
+              { "Sample-Platform" : { 
+                  "requires" : ["Sample-Core"]}},
+              { "Sample-Tests" : { 
+                  "requires" : ["Sample-Core"]}}
+              ]}
+           ]}
+       ]}
+]}
+```
+is equivalent to the following [baseline version specification](#baselineversion):
+```
+<version: '1.0-baseline'>
+spec
+      for: #'common'
+      do: [ 
+          spec blessing: #baseline.
+          spec
+              project: 'External'
+              with: [ 
+                  spec 
+                      version: '1.0-baseline';
+                      repository: 'http://example.com/external' ].
+          spec
+              package: 'Sample-Core' with: [ spec requires: 'External']; 
+              package: 'Sample-Tests' with: [ spec requires: 'Sample-Core' ].
+          spec
+              group: 'default' with: #('Sample-Core') ].
+```
+
+The JSON file is produced by executing the following against the
+**VersionOf**:
+```
+(FileDirectory on: '/opt/git/filetree/repository')
+    newFileNamed: 'metacello.json' 
+    do: [:fileStream |
+        MetacelloFileTreeConstructor 
+            convert: VersionOfSample project 
+            version: 'baseline' 
+            toJsonOn: fileStream ].
+```
 
 
 ##<a name="loadedprojects"></a>Loaded Projects
