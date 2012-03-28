@@ -40,7 +40,6 @@ A **Metacello Version** may be:
 ```
 (ConfigurationOfSample project version: '1.0') record.
 ```
-Each of these commands returns a [**load directive**](#loaddirective).
 
 ##<a name="baselineversion"></a>Baseline Version
 
@@ -247,18 +246,32 @@ The JSON file is produced by executing the following against the
 
 
 ##<a name="loadedprojects"></a>Loaded Projects
-**Loaded Projects** is the list of [projects](#aproject) that are currently loaded in your image. The list may or may not be directly related to what you are doing. Some projects provide development environment features, some projects are there for fun, some projects are there to support [**Your Project**](#yourproject). 
+**Loaded Projects** is the list of [projects](#aproject) that are currently loaded in your image. Once a project has been loaded into
+your image, the **Metacello Scripting API** will neither upgrade nor downgrade the version of the project, even if a project that is being loaded 
+*requires* a later version of the **Loaded Project**. 
+
+This is a departure from what Metacello does when loading a version using:
+
+```Smalltalk
+(ConfigurationOfXXX project version: '1.0') load.
+```
+
+When loading a version a version *the old way*, Metacello will upgrade the version of an already loaded project.
+
+You can explicitly upgrade a project by using the [upgrade](Commands#wiki-upgrade) command.
 
 ##<a name="registeredprojects"></a>Registered Projects
+**Registered Projects** is a list of [**external project**](#externalprojects) specifications for [projects](#aproject) that are not 
+yet loaded into your image. When an attempt is made to load a **registered project**, the *registered specification** is used instead
+of the specification from the [configuration](#configuration).
 
 
 ##<a name="externalprojects"></a>External Projects
+**External Projects** refer to projects that [your project](yourproject) depends upon.
 
 ##<a name="projectrepository"></a>Project Repository
+The **Project Repository** is the repository where your configuration and packages are stored/
 
 ##<a name="packagegroups"></a>Package Groups
+A **Package Group** is a named list of package, projects or other groups. The *group name* may be used anywhere that a name is used within a specification.
 
-##<a name="projectversion"></a>Project Version
-
-
-##<a name="loaddirective"></a>Load Directive
