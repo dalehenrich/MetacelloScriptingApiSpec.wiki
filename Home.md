@@ -1,7 +1,7 @@
 The **Metacello Scripting API** is a set of facilities to easily script loading, committing and merging of Metacello project. It is technology agnostic, meaning that it will work equally well with a Metacello or git backend. The **Metacello Scripting API** is project-oriented, as a consequence, every command starts by specifying the project details like: *name*, 
 *version*, 
-and *repository url*. The *name* is the name of the project sans *ConfigurationOf*. The *version* 
-is the version of the project and the *repository url* specifies the location of the **Metacello configuration**. 
+and *repository url*. The *name* is the name of the project such as 'Moose' or 'Mondrian'. The name does not contains the Metacello footprint *ConfigurationOf*. The *name* typically refers to a squeaksource or github project.  The *version* 
+is the version of the project (e.g., '1.5.3') and the *repository url* specifies the location of the **Metacello configuration**. **@@Can you give an example here? Does it has to say about the name 'ConfigurationOfFoo'?**
 
 In addition to the standard Monticello repositories used for storing binary **mcz** files. Metacello supports 
 a new file system-based package format that makes it possible to include support 
