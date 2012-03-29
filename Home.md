@@ -51,7 +51,7 @@ Metacello new
 ```
 
 Performs a commit for each Monticello package in the **Seaside30** that has been modified, updates 
-the specification in the configuration for **Seaside30** and commits that package as well.
+the specification in the configuration for **Seaside30** and commits that package as well. **@@Again, I have the impression that all the things done with then configuration should be hidden from the end user. Isn't it implementation detail? Configuration will move away once we have the git back end won't we?**
 
 #### Upgrade
 The **upgrade** command:
