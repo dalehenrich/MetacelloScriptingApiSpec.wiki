@@ -40,6 +40,8 @@ the http://www.squeaksource.com/MetacelloRepository repository.
 
 
 ####Commit
+Once you have loaded a project, and worked on it, you probably want to archive your personal version in case of you need to roll back, keep track of progress and so on. Committing is like saving your projects locally. If something goes wrong (e.g., unrecoverable error or national power shutdown), you will always be able to recover the code you have committed. Note that committing is local, no remote connection incurs at that stage.
+
 The **commit** command:
 
 ```Smalltalk
