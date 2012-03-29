@@ -12,8 +12,10 @@ project life-cycle operations like **commit** and **upgrade**.
 
 ###Commands
 #### Load
+Probably one of the most important command is **load**. This command seamlessly download the project code and its dependent projects and compile all of this. The current platform will also be used to pick the right packages. The completion of the command results in a usable version of the project in the current image.
+
 The following script is used to load version **3.0.6** of the **Seaside30** project using the 
-**ConfigurationOfSeaside30** found in the **http://www.squeaksource.com/Seaside30/** repository:
+**ConfigurationOfSeaside30** **@@Again, why should we talk about ConfigurationOf here?** found in the **http://www.squeaksource.com/Seaside30/** repository:
 
 ```Smalltalk
 Metacello new
