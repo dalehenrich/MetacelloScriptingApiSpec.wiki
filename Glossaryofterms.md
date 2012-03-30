@@ -1,6 +1,7 @@
 ##<a name="aproject"></a>A Project
 **A Project** is a collection of [Monticello packages](#monticellopackage) and 
-[external projects](#externalprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
+[external projects](#externalprojects). **A Project** has a name. The structure for the **A Project** is defined by a [baseline](#baselineversion).
+**A Project** is managed with a [Metacello ConfigurationOf](#configuration) or [MetacelloVersionOf](#versionof) class.
 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
@@ -67,6 +68,7 @@ spec
           spec
               group: 'default' with: #('Sample-Core') ].
 ```
+A **Baseline Version** may be specified in a [ConfigurationOf](#configuration) or a [VersionOf](#versionof) class.
 ##<a name="literalversion"></a>Literal Version
 
 A **Literal Version** defines the explicit version for each [Monticello package](#monticellopackage) and 
