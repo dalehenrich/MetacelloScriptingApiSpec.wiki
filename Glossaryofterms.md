@@ -7,6 +7,7 @@
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
+**@@So, a project is closely tied to a configuration? Does it need to be so?**
 
 ##<a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
