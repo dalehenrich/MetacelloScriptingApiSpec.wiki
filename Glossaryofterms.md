@@ -4,7 +4,7 @@
 **A Project** is managed with a [Metacello ConfigurationOf](#configuration) or [MetacelloVersionOf](#versionof) class.
 
 ##<a name="yourproject"></a>Your Project
-**Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
+**Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**baseline**](#baselineversion) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
 
 ##<a name="configuration"></a>ConfigurationOf
