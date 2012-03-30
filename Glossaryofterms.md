@@ -10,7 +10,7 @@
 ##<a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
-The methods in the **ConfigurationOf** class define a collection of [Metacello versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
+The methods in the **ConfigurationOf** class define a collection of [basline versions](baselineversion) and [literal versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
 
 ##<a name="metacelloproject"></a>Metacello Project
 A **Metacello Project** is produced by sending the **#project** message to a [configuration class](#configuration), as follows:
