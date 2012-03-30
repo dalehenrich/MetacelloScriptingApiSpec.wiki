@@ -2,16 +2,12 @@
 **A Project** is a collection of [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects). **A Project** has a name and is managed with a [Metacello ConfigurationOf](#configuration).
 
-**@@ I understand that a collection of Monticello packages and external projects is called a baseline. Shouldn't a project be a name + versions + baselines?**
-
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**ConfigurationOfYourProject**](Configuration) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
-**@@So, a project is closely tied to a configuration? Does it need to be so? I have the impression that we are trying to get away from configuration, don't we?**
 
 ##<a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
-**@@What about the baselines?**
 
 The methods in the **ConfigurationOf** class define a collection of [Metacello versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
 
@@ -31,7 +27,6 @@ A **Metacello Version** is a declaration of the [Monticello package](#monticello
 A **Metacello Version** is defined by two components in a [**Metacello ConfigurationOf**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
 A **Metacello Version** may be:
-**@@Not clear to me what are the differences between load, fetch and record. Load install it in the image? Fetch simply download the mcz files? Record is just the info about what has to be downloaded? I think this should be clear**
   * [loaded](Commands#wiki-load)
 ```
 (ConfigurationOfSample project version: '1.0') load.
