@@ -28,6 +28,7 @@ A **Metacello Version** is a declaration of the [Monticello package](#monticello
 A **Metacello Version** is defined by two components in a [**Metacello ConfigurationOf**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
 A **Metacello Version** may be:
+
   * [loaded](Commands#wiki-load)
 ```
 (ConfigurationOfSample project version: '1.0') load.
