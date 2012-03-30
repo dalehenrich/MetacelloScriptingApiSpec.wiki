@@ -31,7 +31,7 @@ A **Metacello Version** is a declaration of the [Monticello package](#monticello
 A **Metacello Version** is defined by two components in a [**Metacello ConfigurationOf**](configuration): a [baseline version](#baselineversion) and a [literal version](#literalversion).
 
 A **Metacello Version** may be:
-
+**@@Not clear to me what are the differences between load, fetch and record. Load install it in the image? Fetch simply download the mcz files? Record is just the info about what has to be downloaded? I think this should be clear**
   * [loaded](Commands#wiki-load)
 ```
 (ConfigurationOfSample project version: '1.0') load.
