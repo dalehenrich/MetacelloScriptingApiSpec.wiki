@@ -46,13 +46,17 @@ The **get** command returns a [project](Metacelloproject).
     get.
 ```
 ##<a name="load"></a>Load
+The **load** command loads the specified version of the project into your image. 
+If no arguments are specified, the **default** [group](Metacellogroupspec) is loaded.
+If no **default** group is defined, all of the packages and projects defined in the project are loaded.
 ###Returns
 The **load** command returns a [load directive](Metacellodirective).
 ###Example
 ```
   Metacello new
     project: 'Sample';
-    repository: 'github://dalehenrich/sample:master/core';
+    version: '1.0';
+    repository: 'http://example.com/sample';
     load.
 ```
 ##<a name="record"></a>Record
