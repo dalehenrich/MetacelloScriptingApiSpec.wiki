@@ -61,6 +61,8 @@ The specification for the given
 [version](Glossaryofterms#wiki-metacelloversion)
 is resolved from the **configuration** and then the version is loaded.
 
+For a **file-based** repository, the load order and dependency information is provided by **YET TO BE DETERMINED**.
+
 If no arguments are specified to the **load** command, the **default** [group](Metacellogroupspec) is loaded.
 If no **default** group is defined, all of the packages and projects defined in the project are loaded.
 
@@ -73,7 +75,18 @@ If arguments are specified to the **load** command:
     load: #( 'Sample-Tests' ).
 ```
 The specified projects/packages/groups are loaded into your image along with any dependent projects and packages.
-The **load** command returns a [load directive](Metacellodirective).
+
+The **load** command returns a [Metacello **loader**](Metacellospecloader). When printed the the **loader** display the contents
+of the [load directive](Metacelloloaddirective) and provides a complete list of the projects and packages loaded into your image:
+```
+a MetacelloFetchingMCSpecLoader(linear load : 
+	atomic load : baseline [MetacelloGitHubProject]
+		atomic load : baseline [MetacelloGitHubProject]
+			load : External-Core-dkh.2
+		load : Sample-Core-dkh.3
+		load : Sample-Platform.pharo-dkh.2
+		load : Sample-Tests-dkh.2)
+```
 ##<a name="record"></a>Record
 ###Returns
 The **record** command returns a [load directive](Metacellodirective).
