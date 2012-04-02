@@ -46,7 +46,7 @@ The **get** command returns a [project](Metacelloproject).
     get.
 ```
 ##<a name="load"></a>Load
-The **load** command loads the specified version of the project into your image:
+The **load** command loads the specified version of a project into your image:
 ```
   Metacello new
     project: 'Sample';
@@ -54,8 +54,16 @@ The **load** command loads the specified version of the project into your image:
     repository: 'http://example.com/sample';
     load.
 ```
-If no arguments are specified, the **default** [group](Metacellogroupspec) is loaded.
+For an **.mcz-based** repository, the [**configuration**](Glossaryofterms*wiki-configuration) of the given 
+[project](Glossaryofterms#wiki-aproject) 
+is loaded from the given repository. 
+The specification for the given 
+[version](Glossaryofterms#wiki-metacelloversion)
+is resolved from the **configuration** and then the version is loaded.
+
+If no arguments are specified to the **load** command, the **default** [group](Metacellogroupspec) is loaded.
 If no **default** group is defined, all of the packages and projects defined in the project are loaded.
+
 If arguments are specified to the **load** command:
 ```
   Metacello new
