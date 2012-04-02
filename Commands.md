@@ -1,3 +1,15 @@
+The general form of the scripting API allows for the specification of the **project**, **version**, and **repository** to be used in a specific command:
+```
+  Metacello new
+    project: 'Sample';
+    version: '1.0';
+    repository: 'http://example.com/sample';
+    <api command>.
+```
+###project:
+###version:
+###repository:
+
 ##<a name="commit"></a>Commit
 ###Returns
 The **commit** command returns a list of [package specs](Metacellopackagespec).
