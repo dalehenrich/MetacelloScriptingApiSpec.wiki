@@ -17,12 +17,11 @@ The **commit** command returns a list of modified [package specs](Metacellopacka
     dirty.
 ```
 ##<a name="fetch"></a>Fetch
-###Returns
-The **fetch** command returns a [load directive](Metacellodirective).
-###Example
 ```
   Metacello new
     project: 'Sample';
+    version: '1.0';
+    repository: 'http://example.com/sample';
     fetch.
 ```
 ##<a name="find"></a>Find
@@ -46,7 +45,11 @@ The **get** command returns a [project](Metacelloproject).
     get.
 ```
 ##<a name="load"></a>Load
-The **load** command loads the specified version of a project into your image:
+The **load** command loads the specified version of a project into your image.
+
+For an **.mcz-based** repository, the [**configuration**](Glossaryofterms*wiki-configuration) of the given 
+[project](Glossaryofterms#wiki-aproject) 
+is loaded from the given repository:
 ```
   Metacello new
     project: 'Sample';
@@ -54,14 +57,20 @@ The **load** command loads the specified version of a project into your image:
     repository: 'http://example.com/sample';
     load.
 ```
-For an **.mcz-based** repository, the [**configuration**](Glossaryofterms*wiki-configuration) of the given 
-[project](Glossaryofterms#wiki-aproject) 
-is loaded from the given repository. 
 The specification for the given 
 [version](Glossaryofterms#wiki-metacelloversion)
 is resolved from the **configuration** and then the version is loaded.
 
-For a **file-based** repository, the load order and dependency information is provided by **YET TO BE DETERMINED**.
+For a **github-based** repository, the load order and dependency information is obtained from the metacello.json file in the given repository:
+```
+  Metacello new
+    project: 'Sample';
+    version: 'master'
+    repository: 'github://dalehenrich/sample/core';
+    load.
+```
+The **version** may be the *name of a branch*, *name of a tag*, or *SHA of a commit*. The repository description is parsed according these 
+[rules](RepositorySpecDescription#wiki-github).
 
 If no arguments are specified to the **load** command, the **default** [group](Metacellogroupspec) is loaded.
 If no **default** group is defined, all of the packages and projects defined in the project are loaded.
