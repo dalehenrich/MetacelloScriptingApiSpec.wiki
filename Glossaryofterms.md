@@ -30,17 +30,22 @@ A **Metacello Version** is defined by two components in a [**Metacello Configura
 A **Metacello Version** may be:
 
   * [loaded](Commands#wiki-load)
-```
-(ConfigurationOfSample project version: '1.0') load.
-```
+
+    ```
+    (ConfigurationOfSample project version: '1.0') load.
+    ```
+
   * [fetched](Commands#wiki-fetch)
-```
-(ConfigurationOfSample project version: '1.0') fetch.
-```
+
+    ```
+    (ConfigurationOfSample project version: '1.0') fetch.
+    ```
+
   * [recorded](Commands#wiki-record)
-```
-(ConfigurationOfSample project version: '1.0') record.
-```
+
+    ```
+    (ConfigurationOfSample project version: '1.0') record.
+    ```
 
 ##<a name="baselineversion"></a>Baseline Version
 
@@ -51,6 +56,7 @@ A **Baseline Version** defines project structure:
  * [package groups](packagegroups)
 
 Here is a sample specification for a **Baseline Version**:
+
 ```
 <version: '1.0-baseline'>
 spec
@@ -69,6 +75,7 @@ spec
           spec
               group: 'default' with: #('Sample-Core') ].
 ```
+
 A **Baseline Version** may be specified in a [ConfigurationOf](#configuration) or a [VersionOf](#versionof) class.
 ##<a name="literalversion"></a>Literal Version
 
@@ -76,6 +83,7 @@ A **Literal Version** defines the explicit version for each [Monticello package]
 [external project](#externalprojects).
 
 Here is a sample specification for a **Literal Version**:
+
 ```
 <version: '1.0' imports: #('1.0-baseline')>
 spec
@@ -88,6 +96,7 @@ spec
               package: 'Sample-Tests' with: 'Sample-Tests-dkh.15' ].
 
 ```
+
 ##<a name="monticellopackage"></a>Monticello Package
 A **Monticello Package** is a [snapshot](#monticellosnapshot) of Smalltalk classes and method definitions.
 
@@ -111,11 +120,14 @@ An **Mcz File** contains a serialization of the Smalltalk objects that make up t
 An **Mcz File** represents a particular version of a [**Monticello Snapshot**](#monticellosnapshot).
 
 The name of an **Mcz File** includes the **package name** (*ConfigurationOfFileTree*), **author** (*dkh*), and **version number** (*14*):
+
 ```
 ConfigurationOfFileTree-dkh.14.mcz
 ```
+
 ##<a name="mczrepository"></a>Mcz Repository
 An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfile). [Versions](#mczfile) for multiple [**Monticello packages**](#monticellopackage) may be stored in a single repository:
+
 ```
 +-repository
   +-ConfigurationOfFileTree-dkh.14.mcz
@@ -134,6 +146,7 @@ An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfi
 
 ##<a name="packagedirectory"></a>Package Directory
 A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) content to files and directories:
+
 ```
 +-Sample-Core.pkg\
   +-snapshot\
@@ -152,6 +165,7 @@ A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) 
   +-package
   +-version
 ```
+
 The **Package Directory** records the same information as an [**mcz file**](#mczfile). Packages that are stored in a **Package Directory** can be copied to an [**mcz file**](#mczfile) (and back) with no loss of information.
 
 Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional [Source Code Management](http://en.wikipedia.org/wiki/Source_code_management)(SCM) systems like [Apache Subversion](http://subversion.apache.org/), [Git](http://git-scm.com/), and [Mercurial](http://mercurial.selenic.com/) for managing Smalltalk source code.
@@ -159,6 +173,7 @@ Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using tr
 ##<a name="filetreerepository"></a>FileTree Repository
 
 A **FileTree Repository** is a repository for a collection of [**package directories**](#packagedirectory):
+
 ```
 +-FileTree
   +-repository/
@@ -168,6 +183,7 @@ A **FileTree Repository** is a repository for a collection of [**package directo
   | +-MonticelloFileTree-GemStone-Extensions.pkg\
   | +-VersionOfFileTree.st
 ```
+
 The **FileTree Repository** differs from the [**Monticello mcz repository**](#mczrepository) in that a  **FileTree Repository** only stores one version of each [Monticello package](#monticellopackage).
 
 This approach is consistent with the the way that a **version** in a traditional SCM includes all of the files and directories within a particular directory structure. 
@@ -194,6 +210,7 @@ The  **Metacello VersionOf** is used to produce the [**Metacell JSON**](#metacel
 ##<a name="metacellojson"></a>Metacello JSON
 
 The following JSON specification:
+
 ```
 {"baseline" : [ 
       {"common" : 
@@ -214,7 +231,9 @@ The following JSON specification:
        ]}
 ]}
 ```
+
 is equivalent to the following [baseline version specification](#baselineversion):
+
 ```
 <version: '1.0-baseline'>
 spec
@@ -236,6 +255,7 @@ spec
 
 The JSON file is produced by executing the following against the
 **VersionOf**:
+
 ```
 (FileDirectory on: '/opt/git/filetree/repository')
     newFileNamed: 'metacello.json' 
