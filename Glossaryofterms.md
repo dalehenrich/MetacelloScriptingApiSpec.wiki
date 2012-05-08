@@ -1,7 +1,7 @@
 ##<a name="aproject"></a>A Project
 **A Project** is a collection of [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects). **A Project** has a name. The structure for the **A Project** is defined by a [baseline](#baselineversion).
-**A Project** is managed with a [Metacello ConfigurationOf](#configuration) or [MetacelloVersionOf](#versionof) class.
+**A Project** is managed with a [Metacello ConfigurationOf](#configuration) and optionally a [Metacello BaselineOf](#baselineof) class.
 
 ##<a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**baseline**](#baselineversion) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
@@ -76,7 +76,7 @@ spec
               group: 'default' with: #('Sample-Core') ].
 ```
 
-A **Baseline Version** may be specified in a [ConfigurationOf](#configuration) or a [VersionOf](#versionof) class.
+A **Baseline Version** may be specified in a [ConfigurationOf](#configuration) or a [BaselineOf](#baselineof) class.
 ##<a name="literalversion"></a>Literal Version
 
 A **Literal Version** defines the explicit version for each [Monticello package](#monticellopackage) and 
@@ -178,10 +178,9 @@ A **FileTree Repository** is a repository for a collection of [**package directo
 +-FileTree
   +-repository/
   | +-metacello.json
-  | +-ConfigurationOfFileTree.st
   | +-MonticelloFileTree-Core.pkg\
   | +-MonticelloFileTree-GemStone-Extensions.pkg\
-  | +-VersionOfFileTree.st
+  | +-BaselineOfFileTree.st
 ```
 
 The **FileTree Repository** differs from the [**Monticello mcz repository**](#mczrepository) in that a  **FileTree Repository** only stores one version of each [Monticello package](#monticellopackage).
@@ -194,78 +193,32 @@ On the other hand, the [baseline version](#baselineversion), which specifies the
 [external projects](#externalprojects) is still necessary and important.
 
 The [packages](#monticellopackage) and 
-[external projects](#externalprojects) are managed with a [Metacello VersionOf](#versionof).
+[external projects](#externalprojects) are managed with a [Metacello BaselineOf](#baselineof).
 
-##<a name="versionof"></a>VersionOf
+##<a name="baselineof"></a>BaselineOf
+A **Metacello BaselineOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'BaselineOf'. The **BaselineOf** package contains a single class of the same name.
 
-A **Metacello VersionOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'VersionOf'. The **VersionOf** package contains a single class of the same name.
+The methods in the **BaselineOf** class define a single [baseline version](#baselineversion) for the project.
+When executed the methods produce an instance of the class [MetacelloMCBaselineProject](#metacelloproject).
 
-The methods in the **VersionOf** class define a single [baseline version](#baselineversion) for the project.
-When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
-
-Unlike the [**Metacello ConfigurationOf**](#configuration), the **VersionOf** class is not loaded as part of the package load process.
-
-The  **Metacello VersionOf** is used to produce the [**Metacell JSON**](#metacellojson) file.
-
-##<a name="metacellojson"></a>Metacello JSON
-
-The following JSON specification:
+The specification the baseline in a **BaselineOf** looks just like a typical baseline specification. The main difference is in the pragma used to identify the method:
 
 ```
-{"baseline" : [ 
-      {"common" : 
-          [ 
-          {"githubs" : [ 
-              { "External" : { 
-                  "repositories" : [ "github://dalehenrich/external/core"]}}]},
-          {"packages" : [ 
-              { "Sample-Core" : { 
-                  "requires" : ["External"],
-                  "includes" : ["Sample-Platform"]}},
-              { "Sample-Platform" : { 
-                  "requires" : ["Sample-Core"]}},
-              { "Sample-Tests" : { 
-                  "requires" : ["Sample-Core"]}}
-              ]}
-           ]}
-       ]}
-]}
+baseline: spec
+    <baseline>
+    spec
+        for: #'common'
+        do: [ 
+            spec
+                package: 'External-Core';
+                package: 'External-Tests' with: [ spec requires: 'External-Core' ];
+                yourself.
+            spec
+                group: 'Core' with: #('External-Core');
+                group: 'default' with: #('Core');
+                group: 'Tests' with: #('External-Tests');
+                yourself ]
 ```
-
-is equivalent to the following [baseline version specification](#baselineversion):
-
-```
-<version: '1.0-baseline'>
-spec
-      for: #'common'
-      do: [ 
-          spec blessing: #baseline.
-          spec
-              project: 'External'
-              with: [ 
-                  spec 
-                      version: '1.0-baseline';
-                      repository: 'http://example.com/external' ].
-          spec
-              package: 'Sample-Core' with: [ spec requires: 'External']; 
-              package: 'Sample-Tests' with: [ spec requires: 'Sample-Core' ].
-          spec
-              group: 'default' with: #('Sample-Core') ].
-```
-
-The JSON file is produced by executing the following against the
-**VersionOf**:
-
-```
-(FileDirectory on: '/opt/git/filetree/repository')
-    newFileNamed: 'metacello.json' 
-    do: [:fileStream |
-        MetacelloFileTreeConstructor 
-            convert: VersionOfSample project 
-            version: 'baseline' 
-            toJsonOn: fileStream ].
-```
-
 
 ##<a name="loadedprojects"></a>Loaded Projects
 **Loaded Projects** is the list of [projects](#aproject) that are currently loaded in your image. Once a project has been loaded into
