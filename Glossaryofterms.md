@@ -1,23 +1,23 @@
-##<a name="aproject"></a>A Project
+## <a name="aproject"></a>A Project
 **A Project** is a collection of [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects). **A Project** has a name. The structure for the **A Project** is defined by a [baseline](#baselineversion).
 **A Project** is managed with a [Metacello ConfigurationOf](#configuration) and optionally a [Metacello BaselineOf](#baselineof) class.
 
-##<a name="yourproject"></a>Your Project
+## <a name="yourproject"></a>Your Project
 **Your Project** is the project that you are working on. You are intimate with the details of the project and you use the [**baseline**](#baselineversion) to record your knowledge of the relationships between the  [Monticello packages](#monticellopackage) and 
 [external projects](#externalprojects) that make up **Your Project**, so that others (less familiar with the intimate details) may load and use your project efficiently.
 
-##<a name="configuration"></a>ConfigurationOf
+## <a name="configuration"></a>ConfigurationOf
 A **Metacello ConfigurationOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'ConfigurationOf'. The **ConfigurationOf** package contains a single class of the same name.
 
 The methods in the **ConfigurationOf** class define a collection of [basline versions](baselineversion) and [literal versions](#metacelloversion). When executed the methods produce an instance of the class [MetacelloProject](#metacelloproject).
 
-##<a name="metacelloproject"></a>Metacello Project
+## <a name="metacelloproject"></a>Metacello Project
 A **Metacello Project** is produced by sending the **#project** message to a [configuration class](#configuration), as follows:
 ```
 ConfigurationOfSample project.
 ```
-##<a name="metacelloversion"></a>Metacello Version
+## <a name="metacelloversion"></a>Metacello Version
 A [**Metacello Version**](#metacelloversion) is produced by sending the **version:** message to a [Metacello Project](#metacelloproject) as follows:
 ```
 ConfigurationOfSample project version: '1.0'.
@@ -47,7 +47,7 @@ A **Metacello Version** may be:
     (ConfigurationOfSample project version: '1.0') record.
     ```
 
-##<a name="baselineversion"></a>Baseline Version
+## <a name="baselineversion"></a>Baseline Version
 
 A **Baseline Version** defines project structure:
 
@@ -77,7 +77,7 @@ spec
 ```
 
 A **Baseline Version** may be specified in a [ConfigurationOf](#configuration) or a [BaselineOf](#baselineof) class.
-##<a name="literalversion"></a>Literal Version
+## <a name="literalversion"></a>Literal Version
 
 A **Literal Version** defines the explicit version for each [Monticello package](#monticellopackage) and 
 [external project](#externalprojects).
@@ -97,7 +97,7 @@ spec
 
 ```
 
-##<a name="monticellopackage"></a>Monticello Package
+## <a name="monticellopackage"></a>Monticello Package
 A **Monticello Package** is a [snapshot](#monticellosnapshot) of Smalltalk classes and method definitions.
 
 A **Monticello Package** has a name and a specification for the [snapshot](#monticellosnapshot) contents. 
@@ -107,14 +107,14 @@ By default, the following rules are applied against all classes and methods in a
   * if a class is included in the snapshot, include all methods defined in the class except those belonging to a protocol whose name begins with '\*'
   * include a method in the snapshot if the method protocol begins with a '\*', followed by the name of the **Monticello Package** (ignoring case)
 
-##<a name="monticellosnapshot"></a>Monticello Snapshot
+## <a name="monticellosnapshot"></a>Monticello Snapshot
 
 A **Monticello Snapshot** may be saved to disk as:
 
  * a [**mcz file**](#mczfile) in a [**Monticello mcz repository**](#mczrepository) 
  * a [**package directory**](#packagedirectory) in a [**FileTree repository**](#filetreerepository).
 
-##<a name="mczfile"></a>Mcz File
+## <a name="mczfile"></a>Mcz File
 An **Mcz File** contains a serialization of the Smalltalk objects that make up the [**Monticello Snapshot**](#monticellosnapshot). The serialized data stream is stored as a member in a zip file.
 
 An **Mcz File** represents a particular version of a [**Monticello Snapshot**](#monticellosnapshot).
@@ -125,7 +125,7 @@ The name of an **Mcz File** includes the **package name** (*ConfigurationOfFileT
 ConfigurationOfFileTree-dkh.14.mcz
 ```
 
-##<a name="mczrepository"></a>Mcz Repository
+## <a name="mczrepository"></a>Mcz Repository
 An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfile). [Versions](#mczfile) for multiple [**Monticello packages**](#monticellopackage) may be stored in a single repository:
 
 ```
@@ -144,7 +144,7 @@ An **Mcz Repository** is a repository for a collection of [**Mcz Files**](#mczfi
   +-MonticelloFileTree-Core-dkh.34.mcz
 ```
 
-##<a name="packagedirectory"></a>Package Directory
+## <a name="packagedirectory"></a>Package Directory
 A **Package Directory** maps the [**Monticello Snapshot**](#monticellosnapshot) content to files and directories:
 
 ```
@@ -170,7 +170,7 @@ The **Package Directory** records the same information as an [**mcz file**](#mcz
 
 Storing a [**snapshot**](#monticellosnapshot) on disk opens the way for using traditional [Source Code Management](http://en.wikipedia.org/wiki/Source_code_management)(SCM) systems like [Apache Subversion](http://subversion.apache.org/), [Git](http://git-scm.com/), and [Mercurial](http://mercurial.selenic.com/) for managing Smalltalk source code.
 
-##<a name="filetreerepository"></a>FileTree Repository
+## <a name="filetreerepository"></a>FileTree Repository
 
 A **FileTree Repository** is a repository for a collection of [**package directories**](#packagedirectory):
 
@@ -195,7 +195,7 @@ On the other hand, the [baseline version](#baselineversion), which specifies the
 The [packages](#monticellopackage) and 
 [external projects](#externalprojects) are managed with a [Metacello BaselineOf](#baselineof).
 
-##<a name="baselineof"></a>BaselineOf
+## <a name="baselineof"></a>BaselineOf
 A **Metacello BaselineOf** is a [Monticello package](#monticellopackage) whose name follows the convention of prefixing the project name with 'BaselineOf'. The **BaselineOf** package contains a single class of the same name.
 
 The methods in the **BaselineOf** class define a single [baseline version](#baselineversion) for the project.
@@ -220,7 +220,7 @@ baseline: spec
                 yourself ]
 ```
 
-##<a name="loadedprojects"></a>Loaded Projects
+## <a name="loadedprojects"></a>Loaded Projects
 **Loaded Projects** is the list of [projects](#aproject) that are currently loaded in your image. Once a project has been loaded into
 your image, the **Metacello Scripting API** will neither upgrade nor downgrade the version of the project, even if a project that is being loaded 
 *requires* a later version of the **Loaded Project**. 
@@ -235,18 +235,18 @@ When loading a version a version *the old way*, Metacello will upgrade the versi
 
 You can explicitly upgrade a project by using the [upgrade](Commands#wiki-upgrade) command.
 
-##<a name="registeredprojects"></a>Registered Projects
+## <a name="registeredprojects"></a>Registered Projects
 **Registered Projects** is a list of [**external project**](#externalprojects) specifications for [projects](#aproject) that are not 
 yet loaded into your image. When an attempt is made to load a **registered project**, the *registered specification** is used instead
 of the specification from the [configuration](#configuration).
 
 
-##<a name="externalprojects"></a>External Projects
+## <a name="externalprojects"></a>External Projects
 **External Projects** refer to projects that [your project](yourproject) depends upon.
 
-##<a name="projectrepository"></a>Project Repository
+## <a name="projectrepository"></a>Project Repository
 The **Project Repository** is the repository where your configuration and packages are stored/
 
-##<a name="packagegroups"></a>Package Groups
+## <a name="packagegroups"></a>Package Groups
 A **Package Group** is a named list of package, projects or other groups. The *group name* may be used anywhere that a name is used within a specification.
 
